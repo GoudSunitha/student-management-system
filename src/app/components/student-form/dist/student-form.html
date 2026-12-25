@@ -1,0 +1,66 @@
+<div class="form-container">
+
+  <h1>
+    {{ studentId !== null ? 'Edit Student' : 'Add Student' }}
+  </h1>
+
+  <form (ngSubmit)="addStudent()" #studentForm="ngForm">
+
+    <label for="fullName">Full Name</label>
+    <input
+      id="fullName"
+      type="text"
+      name="fullName"
+      [(ngModel)]="fullName"
+      required
+      minlength="2"
+      placeholder="Enter full name"
+    />
+
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+      email
+      placeholder="Enter email"
+    />
+
+    <label for="course">Course</label>
+    <input
+      id="course"
+      type="text"
+      name="course"
+      [(ngModel)]="course"
+      required
+      placeholder="Enter course"
+    />
+
+    <label for="age">Age</label>
+    <input
+      id="age"
+      type="number"
+      name="age"
+      [(ngModel)]="age"
+      required
+      min="16"
+      max="100"
+      step="1"
+      placeholder="Enter age"
+    />
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit">
+      {{ studentId !== null ? 'Update Student' : 'Add Student' }}
+    </button>
+
+  </form>
+
+  <a routerLink="/students">Back to Student List</a>
+
+</div>

@@ -1,0 +1,30 @@
+.dashboard {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+h1 {
+  color: #1e3a8a;
+}
+
+.card {
+  background: #eff6ff;
+  padding: 25px;
+  margin: 25px auto;
+  max-width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 12px 24px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+}
