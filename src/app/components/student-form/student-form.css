@@ -1,68 +1,134 @@
+/* Main Form Container */
 .form-container {
-  max-width: 450px;
-  margin: 40px auto;
-  padding: 30px;
-  background: #f8fafc;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 480px;
+  margin: 50px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
 }
 
+/* Form Heading */
 h1 {
   text-align: center;
   color: #1e3a8a;
+  font-size: 30px;
+  margin-bottom: 30px;
+  font-weight: bold;
 }
 
+/* Form Layout */
 form {
   display: flex;
   flex-direction: column;
 }
 
+/* Input Labels */
 label {
-  margin-top: 15px;
-  font-weight: bold;
-}
-
-input {
-  padding: 12px;
-  margin-top: 5px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  margin-top: 18px;
+  margin-bottom: 6px;
   font-size: 15px;
+  font-weight: bold;
+  color: #334155;
 }
 
+/* Input Fields */
+input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-top: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #f8fafc;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Input Focus Effect */
 input:focus {
-  outline: 2px solid #2563eb;
+  outline: none;
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
+/* Submit Button */
 button {
-  margin-top: 25px;
-  padding: 12px;
+  margin-top: 30px;
+  padding: 14px;
   background: #2563eb;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s ease,
+              transform 0.2s ease;
 }
 
+/* Button Hover */
 button:hover {
   background: #1d4ed8;
+  transform: translateY(-2px);
 }
 
+/* Button Click Effect */
+button:active {
+  transform: translateY(0);
+}
+
+/* Error Message */
 .error {
-  color: #dc2626;
-  margin-top: 15px;
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-top: 18px;
+  font-size: 14px;
   font-weight: bold;
+  border-left: 4px solid #dc2626;
 }
 
+/* Back Link */
 a {
   display: block;
-  margin-top: 20px;
+  margin-top: 25px;
   text-align: center;
   color: #2563eb;
   text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
 }
 
+/* Back Link Hover */
 a:hover {
+  color: #1d4ed8;
   text-decoration: underline;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+  .form-container {
+    margin: 20px 12px;
+    padding: 25px 20px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  input {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  button {
+    padding: 12px;
+    font-size: 15px;
+  }
 }

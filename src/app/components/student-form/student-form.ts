@@ -38,18 +38,19 @@ export class StudentForm implements OnInit {
     if (id !== null) {
       this.studentId = Number(id);
 
-      const student = this.studentService
-        .getStudents()
-        .find(s => s.id === this.studentId);
-
-      if (student) {
-        this.fullName = student.fullName;
-        this.email = student.email;
-        this.course = student.course;
-        this.age = student.age;
-      } else {
-        this.errorMessage = 'Student not found.';
-      }
+      this.studentService.getStudentById(this.studentId)
+        .subscribe({
+          next: (student) => {
+            this.fullName = student.fullName;
+            this.email = student.email;
+            this.course = student.course;
+            this.age = student.age;
+          },
+          error: (error) => {
+            console.error('Error loading student:', error);
+            this.errorMessage = 'Student not found.';
+          }
+        });
     }
   }
 
@@ -57,7 +58,7 @@ export class StudentForm implements OnInit {
 
     this.errorMessage = '';
 
-    // Check required fields
+    // Required fields
     if (
       !this.fullName.trim() ||
       !this.email.trim() ||
@@ -68,14 +69,14 @@ export class StudentForm implements OnInit {
       return;
     }
 
-    // Validate name
+    // Name validation
     if (this.fullName.trim().length < 2) {
       this.errorMessage =
         'Name must contain at least 2 characters.';
       return;
     }
 
-    // Validate email
+    // Email validation
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(this.email.trim())) {
@@ -83,7 +84,7 @@ export class StudentForm implements OnInit {
       return;
     }
 
-    // Validate age
+    // Age validation
     if (
       !Number.isInteger(this.age) ||
       this.age < 16 ||
@@ -94,57 +95,49 @@ export class StudentForm implements OnInit {
       return;
     }
 
-    // Check duplicate email
-    const emailExists = this.studentService
-      .getStudents()
-      .some(student =>
-        student.email.toLowerCase() ===
-          this.email.trim().toLowerCase() &&
-        student.id !== this.studentId
-      );
+    const studentData = {
+      fullName: this.fullName.trim(),
+      email: this.email.trim(),
+      course: this.course.trim(),
+      age: this.age
+    };
 
-    if (emailExists) {
-      this.errorMessage =
-        'This email is already registered.';
-      return;
-    }
-
-    // Edit existing student
+    // Update existing student
     if (this.studentId !== null) {
-
-      const studentExists = this.studentService
-        .getStudents()
-        .some(s => s.id === this.studentId);
-
-      if (!studentExists) {
-        this.errorMessage = 'Student not found.';
-        return;
-      }
 
       this.studentService.updateStudent({
         id: this.studentId,
-        fullName: this.fullName.trim(),
-        email: this.email.trim(),
-        course: this.course.trim(),
-        age: this.age
+        ...studentData
+      }).subscribe({
+        next: () => {
+          alert('Student updated successfully!');
+          this.router.navigate(['/students']);
+        },
+        error: (error) => {
+          console.error('Update error:', error);
+          this.errorMessage =
+            'Failed to update student. Please check the details.';
+        }
       });
-
-      alert('Student updated successfully!');
 
     } else {
 
       // Add new student
-      this.studentService.addStudent({
-        fullName: this.fullName.trim(),
-        email: this.email.trim(),
-        course: this.course.trim(),
-        age: this.age
-      });
+      this.studentService.addStudent(studentData)
+        .subscribe({
+          next: () => {
+            alert('Student added successfully!');
+            this.router.navigate(['/students']);
+          },
+          error: (error) => {
+            console.error('Add error:', error);
 
-      alert('Student added successfully!');
+            this.errorMessage =
+              error.status === 400 || error.status === 409
+                ? 'Invalid details or email already registered.'
+                : 'Failed to add student. Please try again.';
+          }
+        });
     }
-
-    // Return to student list
-    this.router.navigate(['/students']);
   }
 }

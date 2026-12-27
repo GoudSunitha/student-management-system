@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Student } from '../models/student';
 
 @Injectable({
@@ -6,43 +8,30 @@ import { Student } from '../models/student';
 })
 export class StudentService {
 
-  private students: Student[] = [];
-  private nextId = 1;
+  private apiUrl = 'http://localhost:8081/api/students';
 
-  getStudents(): Student[] {
-    return [...this.students];
+  constructor(private http: HttpClient) {}
+
+  getStudents(): Observable<Student[]> {
+    return this.http.get<Student[]>(this.apiUrl);
   }
 
-  addStudent(student: Omit<Student, 'id'>): void {
-    this.students.push({
-      ...student,
-      id: this.nextId++
-    });
+  getStudentById(id: number): Observable<Student> {
+    return this.http.get<Student>(`${this.apiUrl}/${id}`);
   }
 
-  updateStudent(student: Student): void {
-    const index = this.students.findIndex(
-      s => s.id === student.id
-    );
-
-    if (index !== -1) {
-      this.students[index] = { ...student };
-    }
+  addStudent(student: Omit<Student, 'id'>): Observable<Student> {
+    return this.http.post<Student>(this.apiUrl, student);
   }
 
-  deleteStudent(id: number): void {
-    this.students = this.students.filter(
-      s => s.id !== id
+  updateStudent(student: Student): Observable<Student> {
+    return this.http.put<Student>(
+      `${this.apiUrl}/${student.id}`,
+      student
     );
   }
 
-  searchStudents(keyword: string): Student[] {
-    const search = keyword.toLowerCase().trim();
-
-    return this.students.filter(s =>
-      s.fullName.toLowerCase().includes(search) ||
-      s.email.toLowerCase().includes(search) ||
-      s.course.toLowerCase().includes(search)
-    );
+  deleteStudent(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }
